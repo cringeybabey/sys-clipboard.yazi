@@ -10,7 +10,7 @@ Compared to the original, the following changes have been made:
 
 - The file has been renamed to sys-clipboard to not step on the toes of the new builtin Yazi clipboard plugin.
 
--# Disclaimer: AI was used in the creation of this fork. However, it's like 5 lines of code, and I've tested it, so everything should work fine.
+Disclaimer: AI was used in the creation of this fork. However, it's like 5 lines of code, and I've tested it, so everything should work fine.
 
 ## Features
 
