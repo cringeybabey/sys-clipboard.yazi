@@ -27,16 +27,15 @@ end
 ---@param state table
 ---@return string[]
 local get_yanked_paths = ya.sync(function(state)
+	local files = cx.active.selected
+	if #files == 0 then
+		files = { cx.active.current.hovered }
+	end
+
 	local paths = {}
-	for _, v in pairs(cx.yanked) do
+	for _, v in pairs(files) do
 		local url = v.url or v
 		local spec = url.spec or url
-		ya.dbg("Clipboard", "check yanked", {
-			path = tostring(url.path),
-			is_regular = spec.is_regular,
-			is_search = spec.is_search,
-			has_spec = not not url.spec,
-		})
 		if spec.is_regular or spec.is_search then
 			table.insert(paths, tostring(url.path))
 		end
