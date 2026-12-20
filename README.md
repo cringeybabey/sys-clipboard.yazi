@@ -1,4 +1,14 @@
-# clipboard.yazi
+# sys-clipboard.yazi
+
+## A fork of clipboard.yazi by XYenon
+
+Compared to the original, the following changes have been made:
+
+- Files no longer have to be yanked to be copied to clipboard. Copying to clipboard is now seperate from standard yazi yanking. You can still choose to bind them together if you wish.
+
+- The file has been renamed to sys-clipboard to not step on the toes of the new builtin Yazi clipboard plugin.
+
+Disclaimer: AI was used in the creation of this fork. However, it's like 5 lines of code, and I've tested it, so everything should work fine.
 
 Synchronize files between the Yazi file manager and your system clipboard. Supports both copy and paste on Linux, macOS, and Windows desktops.
 
