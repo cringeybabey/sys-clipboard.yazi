@@ -1,6 +1,6 @@
 # sys-clipboard.yazi
 
-## A fork of clipboard.yazi by XYenon
+### **A fork of clipboard.yazi by XYenon**
 
 Compared to the original, the following changes have been made:
 
