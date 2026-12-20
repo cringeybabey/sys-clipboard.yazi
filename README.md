@@ -6,7 +6,7 @@ Synchronize files between the Yazi file manager and your system clipboard. Suppo
 
 Compared to the original, the following changes have been made:
 
-- Files no longer have to be yanked to be copied to clipboard. Copying to clipboard is now seperate from standard yazi yanking. You can still choose to bind them together if you wish.
+- Files no longer have to be yanked to be copied to clipboard. For some reason this breaks both copying to clipboard and regular yazi yanking together with one key, so use the original if you want that behavior.
 
 - The file has been renamed to sys-clipboard to not step on the toes of the new builtin Yazi clipboard plugin.
 
@@ -14,7 +14,7 @@ Disclaimer: AI was used in the creation of this fork. However, it's like 5 lines
 
 ## Features
 
-- **Copy**: Yank files in Yazi and make them available to other applications via the system clipboard.
+- **Copy**: Yank files from Yazi and make them available to other applications via the system clipboard.
 - **Paste**: Copy files from the system clipboard into the current Yazi directory, with conflict resolution (overwrite / rename / skip).
 
 ## Requirements
@@ -43,21 +43,21 @@ Add shortcuts in `~/.config/yazi/keymap.toml`:
 ```toml
 # Copy yanked files to the system clipboard
 [[mgr.prepend_keymap]]
-on  = "y"
-run = [ "yank", 'plugin clipboard -- --action=copy' ]
-desc = "Yank selected files (copy)"
+on  = "<C-y>"
+run = 'plugin clipboard -- --action=copy'
+desc = "Yank to system clipboard (copy)"
 
 # Keep behaviour consistent with cut
 [[mgr.prepend_keymap]]
-on  = "x"
-run = [ "yank --cut", 'plugin clipboard -- --action=copy' ]
-desc = "Yank selected files (cut)"
+on  = "<C-x>"
+run = [ "remove", 'plugin clipboard -- --action=copy' ]
+desc = "Delete and copy to system clipboard (cut)"
 
 # Paste files from the system clipboard into the current directory
 [[mgr.prepend_keymap]]
 on  = "<C-p>"
-run = [ 'plugin clipboard -- --action=paste' ]
-desc = "Paste yanked system clipboard files"
+run = 'plugin clipboard -- --action=paste'
+desc = "Paste from system clipboard"
 ```
 
 ## Optional arguments
@@ -76,14 +76,14 @@ Example invocations:
 ```toml
 # Warn when the Linux display server is unknown (applies to copy and paste)
 [[mgr.prepend_keymap]]
-on  = "y"
-run = [ "yank", 'plugin clipboard -- --action=copy --notify-unknown-display-server' ]
+on  = "<C-y>"
+run = 'plugin clipboard -- --action=copy --notify-unknown-display-server'
 desc = "Yank selected files (copy)"
 
 # Skip the success notification after pasting
 [[mgr.prepend_keymap]]
 on  = "<C-p>"
-run = [ 'plugin clipboard -- --action=paste --disable-paste-notifications' ]
+run = 'plugin clipboard -- --action=paste --disable-paste-notifications'
 desc = "Paste yanked system clipboard files"
 ```
 
