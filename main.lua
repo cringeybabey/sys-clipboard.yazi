@@ -26,7 +26,7 @@ end
 
 ---@param state table
 ---@return string[]
-local get_yanked_paths = ya.sync(function(state)
+local get_selected_paths = ya.sync(function(state)
 	local files = cx.active.selected
 	if #files == 0 then
 		files = { cx.active.current.hovered }
@@ -81,7 +81,7 @@ function M:copy()
 	end
 	ya.dbg("Clipboard", "os", ya.target_os(), "display_server", display_server)
 
-	local paths = get_yanked_paths()
+	local paths = get_selected_paths()
 	ya.dbg("Clipboard", "files", paths)
 	if #paths == 0 then
 		return self:notify_error("No files to copy")
