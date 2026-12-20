@@ -31,7 +31,7 @@ Disclaimer: AI was used in the creation of this fork. However, it's like 5 lines
 Install the plugin via the package manager:
 
 ```bash
-ya pkg add XYenon/clipboard
+ya pkg add cringeybabey/sys-clipboard
 ```
 
 This clones the repository, adds it to `~/.config/yazi/package.toml`, and pins the current revision.
